@@ -1793,3 +1793,41 @@ TPL.P57 = { code: '가슴', ko: 'MJ 윗가슴 루틴 · 풀오버 → 인클라�
   ['bbp', 3, { tip: '평벤치로 가슴 전체', r: [8, 10] }],
   ['lhf', 3, { tip: '아래에서 위로 모으고 끝에서 1초 꽉 · 윗가슴 마무리', r: [12, 15] }]] };
 ROT.chest.unshift('P57');
+/* 1210 MJ 인스타 게시물(헬스파르타 · 영상 출처 jb23_fit) '어깨 넓은 사람들이 꼭 하는 덤벨 어깨 운동 9가지' — 운동 링크는 묻지 말고 넣기
+   세트·횟수는 게시물에 없어 앱 기본값 · 동작 보기 = 인스타 게시물 (N장 = 그 동작 슬라이드) */
+IG.sparta9 = 'https://www.instagram.com/p/DgtjZ56k4_3/';
+const SP9 = t => ({ u: IG.sparta9, t, who: '헬스파르타', label: '덤벨 어깨 9가지 (인스타 게시물)', ig: 1 });
+Object.assign(EX, {
+  s90: { n: '숄더 90 회전 (덤벨 외회전)', img: null, eq: '덤벨 · 서서 · 팔꿈치 90도', kind: 'db', inc: 1, rest: 45, range: [12, 15], mus: ['delt-rear'], def: 3, v: null },
+  pch: { n: '덤벨 펀치 아웃', img: null, eq: '덤벨 · 서서 앞으로 번갈아 뻗기', kind: 'db', inc: 1, rest: 45, range: [20, 30], mus: ['delt-front'], def: 3, v: null },
+  arn: { n: '아놀드 프레스', img: 'Arnold_Dumbbell_Press', eq: '덤벨 · 앉거나 서서 · 손바닥 돌리며', kind: 'db', inc: 1, rest: 90, range: [8, 12], mus: ['delt-front', 'delt-side'], def: 10, v: null },
+  sdo: { n: '스탠딩 덤벨 오버헤드 프레스', img: 'Standing_Dumbbell_Press', eq: '덤벨 · 서서', kind: 'db', inc: 1, rest: 90, range: [8, 12], mus: ['delt-front', 'delt-side', 'triceps'], def: 12, v: null },
+  arp: { n: '교대 리버스 그립 프레스', img: null, eq: '덤벨 · 손바닥 내 쪽 · 한 팔씩 번갈아', kind: 'db', inc: 1, rest: 60, range: [10, 12], mus: ['delt-front'], def: 6, v: null }
+});
+TPL.P58 = { code: '어깨', ko: '헬스파르타 · 덤벨 어깨 9가지', by: '헬스파르타', video: IG.sparta9, pro: 1, day: '2026-12-10', parts: ['shoulder'], ex: [
+  ['s90', 2, { tip: '팔꿈치 90도로 어깨 높이 고정, 손만 위로 돌려 올리기 · 가볍게 워밍업', t: SP9('2장') }],
+  ['pch', 2, { tip: '가벼운 덤벨로 앞으로 번갈아 뻗기 · 몸통은 흔들리지 않게', t: SP9('3장') }],
+  ['bor', 3, { tip: '상체 숙이고 팔꿈치로 옆으로 들기 · 뒤어깨', t: SP9('4장') }],
+  ['dfr', 3, { tip: '어깨 높이까지만 · 반동 없이', t: SP9('5장') }],
+  ['arn', 3, { tip: '내릴 땐 손바닥 내 쪽, 올리며 바깥으로 돌리기', t: SP9('6장') }],
+  ['sdo', 3, { tip: '귀 옆에서 머리 위로 · 허리 꺾지 않기', t: SP9('7장') }],
+  ['slr', 3, { tip: '팔꿈치 살짝 굽히고 옆으로 · 새끼손가락이 살짝 위', t: SP9('8장') }],
+  ['arp', 2, { tip: '손바닥이 내 쪽을 보게 잡고 한 팔씩 번갈아 밀기', t: SP9('9장') }],
+  ['dsh', 3, { tip: '어깨를 귀 쪽으로 올렸다 1초 멈추고 내리기 · 돌리지 않기', t: SP9('10장') }]] };
+ROUTINES.push({ creator: '헬스파르타', meta: '어깨 · 덤벨만 9종목', title: '어깨 넓은 사람들이 꼭 하는 덤벨 어깨 운동 9가지', tpl: 'P58', parts: ['shoulder'],
+  sub: '덤벨 한 쌍으로 앞·옆·뒤 어깨를 한 번에. 회전·펀치로 풀고 → 뒤·앞 → 프레스 2개 → 옆 → 승모 마무리.',
+  tips: ['처음엔 가벼운 덤벨로 동작마다 자세 먼저', '익숙해지면 9가지를 쉬지 않고 이어서 한 바퀴 서킷으로', '집에서도 덤벨 한 쌍이면 OK'],
+  ex: [
+    { n: '숄더 90 회전', how: '팔꿈치 90도 · 워밍업', sr: '게시물에 세트 수 없음' },
+    { n: '펀치 아웃', how: '번갈아 앞으로', sr: '' },
+    { n: '리어 델트 플라이', how: '숙여서 · 뒤어깨', sr: '' },
+    { n: '프론트 레이즈', how: '앞어깨', sr: '' },
+    { n: '아놀드 프레스', how: '손바닥 돌리며', sr: '' },
+    { n: '오버헤드 프레스', how: '서서', sr: '' },
+    { n: '레터럴 플라이', how: '옆어깨', sr: '' },
+    { n: '교대 리버스 프레스', how: '손바닥 내 쪽 · 번갈아', sr: '' },
+    { n: '더블 슈러그', how: '승모', sr: '' }
+  ],
+  adapt: ['세트·횟수는 게시물에 없어 앱 기본값이에요', '회전·펀치·리버스 프레스는 사진이 없어 [동작 보기]의 인스타 게시물로', '어깨날 로테이션 끝에 넣었어요'],
+  videos: [{ u: IG.sparta9, t: 'health_sparta2 · 덤벨 어깨 운동 9가지 (인스타 게시물 · 영상 출처 jb23_fit)' }] });
+ROT.shoulder.push('P58');
